@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terra Viva Agro</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;family=Source+Sans+3:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .font-heading { font-family: 'Playfair Display', serif; }
+    .font-body { font-family: 'Source Sans 3', sans-serif; }
+    .hero-bg {
+      background: linear-gradient(135deg, #0a1f13 0%, #0f3d1f 40%, #1a5a2e 100%);
+    }
+    .card-hover { transition: transform 0.3s, box-shadow 0.3s; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+    .fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
+    .fade-in-delay-1 { animation-delay: 0.2s; }
+    .fade-in-delay-2 { animation-delay: 0.4s; }
+    .fade-in-delay-3 { animation-delay: 0.6s; }
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } from { transform: translateY(20px); } }
+    .grain-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    }
+    .stat-number { font-variant-numeric: tabular-nums; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ <script src="/_sdk/telemetry_sdk.js"></script></head>
+ <body class="h-full font-body overflow-auto">
+  <div id="app" class="w-full h-full"><!-- Navbar -->
+   <nav class="fixed top-0 w-full z-50 bg-[#1a3a2a]/95 backdrop-blur-sm border-b border-[#4a7c23]/30">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-[#c8a415] flex items-center justify-center"><i data-lucide="leaf" class="w-5 h-5 text-[#1a3a2a]"></i>
+      </div><span id="nav-title" class="font-heading text-xl text-[#f5f0e0]">Terra Viva Agro</span>
+     </div>
+     <div class="hidden md:flex gap-8 text-[#f5f0e0]/80 text-sm font-semibold tracking-wide"><a href="#inicio" class="hover:text-[#c8a415] transition-colors">INÍCIO</a> <a href="#sobre" class="hover:text-[#c8a415] transition-colors">SOBRE</a> <a href="#producao" class="hover:text-[#c8a415] transition-colors">PRODUÇÃO</a> <a href="#sustentabilidade" class="hover:text-[#c8a415] transition-colors">SUSTENTABILIDADE</a> <a href="#contato" class="hover:text-[#c8a415] transition-colors">CONTATO</a>
+     </div><button id="mobile-menu-btn" class="md:hidden text-[#f5f0e0]"><i data-lucide="menu" class="w-6 h-6"></i></button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-3"><a href="#inicio" class="block text-[#f5f0e0]/80 hover:text-[#c8a415]">INÍCIO</a> <a href="#sobre" class="block text-[#f5f0e0]/80 hover:text-[#c8a415]">SOBRE</a> <a href="#producao" class="block text-[#f5f0e0]/80 hover:text-[#c8a415]">PRODUÇÃO</a> <a href="#sustentabilidade" class="block text-[#f5f0e0]/80 hover:text-[#c8a415]">SUSTENTABILIDADE</a> <a href="#contato" class="block text-[#f5f0e0]/80 hover:text-[#c8a415]">CONTATO</a>
+    </div>
+   </nav><!-- Hero -->
+   <section id="inicio" class="hero-bg grain-overlay relative min-h-[600px] flex items-center pt-20">
+    <div class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center w-full">
+     <div class="fade-in">
+      <p class="text-[#c8a415] font-semibold tracking-widest text-sm mb-4">EQUILÍBRIO ENTRE PRODUÇÃO E NATUREZA</p>
+      <h1 id="hero-title" class="font-heading text-5xl md:text-6xl text-[#f5f0e0] leading-tight mb-6">Agro Forte,<br>
+        Futuro Sustentável</h1>
+      <p class="text-[#f5f0e0]/70 text-lg leading-relaxed mb-8 max-w-lg">Produzimos soja de alta qualidade com técnicas que respeitam o solo, a água e a biodiversidade. Alimentar o mundo sem destruí-lo é possível.</p><a href="#producao" class="inline-flex items-center gap-2 bg-[#c8a415] text-[#1a3a2a] font-bold px-8 py-4 rounded-full hover:bg-[#dab820] transition-colors"> <span>Conheça Nossa Produção</span> <i data-lucide="arrow-down-right" class="w-5 h-5"></i> </a>
+     </div>
+     <div class="fade-in fade-in-delay-1 hidden md:flex justify-center">
+      <div class="relative w-80 h-80">
+       <div class="absolute inset-0 rounded-full border-2 border-[#4a7c23]/40 animate-pulse"></div>
+       <div class="absolute inset-4 rounded-full border border-[#c8a415]/30"></div>
+       <div class="absolute inset-0 flex items-center justify-center">
+        <svg viewbox="0 0 200 200" class="w-64 h-64"><circle cx="100" cy="100" r="80" fill="none" stroke="#4a7c23" stroke-width="1" opacity="0.4" /> <path d="M100 40 C60 60, 50 100, 70 130 C80 150, 100 160, 100 160 C100 160, 120 150, 130 130 C150 100, 140 60, 100 40Z" fill="#4a7c23" opacity="0.6" /> <path d="M100 50 C100 50, 95 90, 100 130 M80 75 C80 75, 95 85, 100 90 M120 75 C120 75, 105 85, 100 90" fill="none" stroke="#c8a415" stroke-width="1.5" opacity="0.8" /> <circle cx="60" cy="150" r="8" fill="#c8a415" opacity="0.3" /> <circle cx="140" cy="150" r="6" fill="#c8a415" opacity="0.2" /> <circle cx="100" cy="170" r="5" fill="#4a7c23" opacity="0.4" />
+        </svg>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Stats -->
+   <section class="bg-[#f5f0e0] py-16">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+     <div class="text-center fade-in">
+      <p class="stat-number font-heading text-4xl text-[#2d5016]">12k</p>
+      <p class="text-[#1a3a2a]/60 text-sm mt-1">Hectares Cultivados</p>
+     </div>
+     <div class="text-center fade-in fade-in-delay-1">
+      <p class="stat-number font-heading text-4xl text-[#2d5016]">98%</p>
+      <p class="text-[#1a3a2a]/60 text-sm mt-1">Aproveitamento Hídrico</p>
+     </div>
+     <div class="text-center fade-in fade-in-delay-2">
+      <p class="stat-number font-heading text-4xl text-[#2d5016]">3.8t</p>
+      <p class="text-[#1a3a2a]/60 text-sm mt-1">Produtividade/ha</p>
+     </div>
+     <div class="text-center fade-in fade-in-delay-3">
+      <p class="stat-number font-heading text-4xl text-[#2d5016]">100%</p>
+      <p class="text-[#1a3a2a]/60 text-sm mt-1">Rastreabilidade</p>
+     </div>
+    </div>
+   </section><!-- Sobre -->
+   <section id="sobre" class="bg-[#1a3a2a] py-24">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+     <div>
+      <p class="text-[#c8a415] font-semibold tracking-widest text-sm mb-4">NOSSA MISSÃO</p>
+      <h2 class="font-heading text-4xl text-[#f5f0e0] mb-6">Produzir com Responsabilidade</h2>
+      <p id="about-text" class="text-[#f5f0e0]/70 leading-relaxed mb-6">Acreditamos que o agronegócio pode ser o motor do desenvolvimento sem comprometer as gerações futuras. Investimos em tecnologia de precisão, manejo integrado e práticas regenerativas para entregar soja de qualidade global com impacto ambiental mínimo.</p>
+      <div class="flex gap-4">
+       <div class="flex items-center gap-2 text-[#4a7c23]"><i data-lucide="check-circle" class="w-5 h-5"></i> <span class="text-[#f5f0e0]/80 text-sm">Plantio Direto</span>
+       </div>
+       <div class="flex items-center gap-2 text-[#4a7c23]"><i data-lucide="check-circle" class="w-5 h-5"></i> <span class="text-[#f5f0e0]/80 text-sm">Rotação de Culturas</span>
+       </div>
+      </div>
+     </div>
+     <div class="grid grid-cols-2 gap-4">
+      <div class="bg-[#2d5016]/50 rounded-2xl p-6 border border-[#4a7c23]/20"><i data-lucide="sprout" class="w-8 h-8 text-[#c8a415] mb-3"></i>
+       <p class="text-[#f5f0e0] font-semibold">Sementes Certificadas</p>
+       <p class="text-[#f5f0e0]/50 text-sm mt-1">Variedades adaptadas ao bioma</p>
+      </div>
+      <div class="bg-[#2d5016]/50 rounded-2xl p-6 border border-[#4a7c23]/20"><i data-lucide="droplets" class="w-8 h-8 text-[#c8a415] mb-3"></i>
+       <p class="text-[#f5f0e0] font-semibold">Irrigação Inteligente</p>
+       <p class="text-[#f5f0e0]/50 text-sm mt-1">Sensores e pivôs de precisão</p>
+      </div>
+      <div class="bg-[#2d5016]/50 rounded-2xl p-6 border border-[#4a7c23]/20"><i data-lucide="bug" class="w-8 h-8 text-[#c8a415] mb-3"></i>
+       <p class="text-[#f5f0e0] font-semibold">Controle Biológico</p>
+       <p class="text-[#f5f0e0]/50 text-sm mt-1">Menos químicos, mais vida</p>
+      </div>
+      <div class="bg-[#2d5016]/50 rounded-2xl p-6 border border-[#4a7c23]/20"><i data-lucide="satellite" class="w-8 h-8 text-[#c8a415] mb-3"></i>
+       <p class="text-[#f5f0e0] font-semibold">Agricultura 4.0</p>
+       <p class="text-[#f5f0e0]/50 text-sm mt-1">Drones e imagens de satélite</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Produção de Soja -->
+   <section id="producao" class="bg-[#f5f0e0] py-24">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-16">
+      <p class="text-[#c8a415] font-semibold tracking-widest text-sm mb-4">CICLO PRODUTIVO</p>
+      <h2 class="font-heading text-4xl text-[#1a3a2a]">Produção de Soja</h2>
+      <p class="text-[#1a3a2a]/60 mt-4 max-w-2xl mx-auto">Do preparo do solo à colheita, cada etapa é monitorada para garantir máxima produtividade com mínimo impacto ambiental.</p>
+     </div>
+     <div class="grid md:grid-cols-4 gap-6">
+      <div class="card-hover bg-white rounded-2xl p-8 border border-[#2d5016]/10 text-center">
+       <div class="w-14 h-14 rounded-full bg-[#2d5016]/10 flex items-center justify-center mx-auto mb-4"><span class="font-heading text-2xl text-[#2d5016]">1</span>
+       </div>
+       <h3 class="font-bold text-[#1a3a2a] mb-2">Preparo do Solo</h3>
+       <p class="text-[#1a3a2a]/60 text-sm">Análise de pH, nutrientes e correção com calcário e gesso agrícola.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-8 border border-[#2d5016]/10 text-center">
+       <div class="w-14 h-14 rounded-full bg-[#2d5016]/10 flex items-center justify-center mx-auto mb-4"><span class="font-heading text-2xl text-[#2d5016]">2</span>
+       </div>
+       <h3 class="font-bold text-[#1a3a2a] mb-2">Plantio</h3>
+       <p class="text-[#1a3a2a]/60 text-sm">Semeadura de precisão com espaçamento otimizado e inoculação de Bradyrhizobium.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-8 border border-[#2d5016]/10 text-center">
+       <div class="w-14 h-14 rounded-full bg-[#2d5016]/10 flex items-center justify-center mx-auto mb-4"><span class="font-heading text-2xl text-[#2d5016]">3</span>
+       </div>
+       <h3 class="font-bold text-[#1a3a2a] mb-2">Manejo</h3>
+       <p class="text-[#1a3a2a]/60 text-sm">Monitoramento com drones, manejo integrado de pragas e adubação foliar.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-8 border border-[#2d5016]/10 text-center">
+       <div class="w-14 h-14 rounded-full bg-[#2d5016]/10 flex items-center justify-center mx-auto mb-4"><span class="font-heading text-2xl text-[#2d5016]">4</span>
+       </div>
+       <h3 class="font-bold text-[#1a3a2a] mb-2">Colheita</h3>
+       <p class="text-[#1a3a2a]/60 text-sm">Colheita mecanizada no ponto ideal de umidade (13-14%) para máxima qualidade.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Sustentabilidade -->
+   <section id="sustentabilidade" class="bg-[#2d5016] py-24">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-16">
+      <p class="text-[#c8a415] font-semibold tracking-widest text-sm mb-4">COMPROMISSO AMBIENTAL</p>
+      <h2 class="font-heading text-4xl text-[#f5f0e0]">Sustentabilidade na Prática</h2>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-[#1a3a2a]/60 rounded-2xl p-8 border border-[#4a7c23]/20"><i data-lucide="trees" class="w-10 h-10 text-[#c8a415] mb-4"></i>
+       <h3 class="text-[#f5f0e0] font-bold text-lg mb-3">Reserva Legal</h3>
+       <p class="text-[#f5f0e0]/60 text-sm leading-relaxed">Mantemos 35% da propriedade como área de preservação permanente, superando a exigência legal.</p>
+      </div>
+      <div class="bg-[#1a3a2a]/60 rounded-2xl p-8 border border-[#4a7c23]/20"><i data-lucide="recycle" class="w-10 h-10 text-[#c8a415] mb-4"></i>
+       <h3 class="text-[#f5f0e0] font-bold text-lg mb-3">Emissão Zero</h3>
+       <p class="text-[#f5f0e0]/60 text-sm leading-relaxed">Compensamos 100% das emissões de carbono com reflorestamento e créditos certificados.</p>
+      </div>
+      <div class="bg-[#1a3a2a]/60 rounded-2xl p-8 border border-[#4a7c23]/20"><i data-lucide="flower-2" class="w-10 h-10 text-[#c8a415] mb-4"></i>
+       <h3 class="text-[#f5f0e0] font-bold text-lg mb-3">Biodiversidade</h3>
+       <p class="text-[#f5f0e0]/60 text-sm leading-relaxed">Corredores ecológicos conectam fragmentos de mata, protegendo fauna e flora nativas.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contato -->
+   <section id="contato" class="bg-[#f5f0e0] py-24">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+     <p class="text-[#c8a415] font-semibold tracking-widest text-sm mb-4">FALE CONOSCO</p>
+     <h2 class="font-heading text-4xl text-[#1a3a2a] mb-4">Vamos Conversar</h2>
+     <p class="text-[#1a3a2a]/60 mb-10">Interessado em parcerias, comercialização ou visitas técnicas? Entre em contato.</p>
+     <form id="contact-form" class="space-y-4 text-left">
+      <div class="grid md:grid-cols-2 gap-4">
+       <div><label for="name" class="block text-sm font-semibold text-[#1a3a2a] mb-1">Nome</label> <input type="text" id="name" class="w-full px-4 py-3 rounded-xl border border-[#2d5016]/20 bg-white focus:outline-none focus:border-[#4a7c23]" placeholder="Seu nome">
+       </div>
+       <div><label for="email" class="block text-sm font-semibold text-[#1a3a2a] mb-1">E-mail</label> <input type="email" id="email" class="w-full px-4 py-3 rounded-xl border border-[#2d5016]/20 bg-white focus:outline-none focus:border-[#4a7c23]" placeholder="seu@email.com">
+       </div>
+      </div>
+      <div><label for="message" class="block text-sm font-semibold text-[#1a3a2a] mb-1">Mensagem</label> <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-xl border border-[#2d5016]/20 bg-white focus:outline-none focus:border-[#4a7c23] resize-none" placeholder="Como podemos ajudar?"></textarea>
+      </div><button type="submit" class="w-full bg-[#2d5016] text-[#f5f0e0] font-bold py-4 rounded-xl hover:bg-[#1a3a2a] transition-colors">Enviar Mensagem</button>
+      <p id="form-success" class="hidden text-center text-[#4a7c23] font-semibold mt-4">✓ Mensagem enviada com sucesso!</p>
+     </form>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-[#1a3a2a] py-12 border-t border-[#4a7c23]/20">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+     <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-[#c8a415] flex items-center justify-center"><i data-lucide="leaf" class="w-4 h-4 text-[#1a3a2a]"></i>
+      </div><span class="font-heading text-lg text-[#f5f0e0]">Terra Viva Agro</span>
+     </div>
+     <p class="text-[#f5f0e0]/40 text-sm">© 2024 Terra Viva Agro — Agro Forte, Futuro Sustentável</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      site_title: 'Terra Viva Agro',
+      hero_subtitle: 'Agro Forte, Futuro Sustentável',
+      about_text: 'Acreditamos que o agronegócio pode ser o motor do desenvolvimento sem comprometer as gerações futuras. Investimos em tecnologia de precisão, manejo integrado e práticas regenerativas para entregar soja de qualidade global com impacto ambiental mínimo.',
+      background_color: '#1a3a2a',
+      surface_color: '#f5f0e0',
+      text_color: '#f5f0e0',
+      primary_action_color: '#c8a415',
+      secondary_action_color: '#4a7c23',
+      font_family: 'Playfair Display',
+      font_size: 16
+    };
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        const title = config.site_title || defaultConfig.site_title;
+        const subtitle = config.hero_subtitle || defaultConfig.hero_subtitle;
+        const about = config.about_text || defaultConfig.about_text;
+        const font = config.font_family || defaultConfig.font_family;
+        const size = config.font_size || defaultConfig.font_size;
+        const bg = config.background_color || defaultConfig.background_color;
+        const surface = config.surface_color || defaultConfig.surface_color;
+        const text = config.text_color || defaultConfig.text_color;
+        const primary = config.primary_action_color || defaultConfig.primary_action_color;
+        const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+        document.getElementById('nav-title').textContent = title;
+        document.getElementById('hero-title').innerHTML = subtitle.replace(',', ',<br>');
+        document.getElementById('about-text').textContent = about;
+
+        document.querySelectorAll('.font-heading').forEach(el => {
+          el.style.fontFamily = `${font}, serif`;
+        });
+        document.querySelectorAll('.font-body, body').forEach(el => {
+          el.style.fontSize = `${size}px`;
+        });
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+          { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+        fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['site_title', config.site_title || defaultConfig.site_title],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+        ['about_text', config.about_text || defaultConfig.about_text]
+      ])
+    });
+
+    // Mobile menu
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Form
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('form-success').classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => document.getElementById('form-success').classList.add('hidden'), 3000);
+    });
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a05729de0e976463',t:'MTc4MDQxMDcwNQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
